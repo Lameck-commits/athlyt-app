@@ -1,0 +1,115 @@
+@import url('https://fonts.googleapis.com/css2?family=Oxanium:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: 'Oxanium', sans-serif;
+  --font-sans: 'Inter', sans-serif;
+
+  /* ATHLYT field UI: black-navy surfaces with cyan signal accents */
+  --background: 222 31% 5%;
+  --foreground: 210 25% 96%;
+  --card: 224 25% 9%;
+  --card-foreground: 210 25% 96%;
+  --primary: 188 100% 53%;
+  --primary-foreground: 222 31% 5%;
+  --border: 220 28% 18%;
+  --muted: 224 23% 12%;
+  --muted-foreground: 220 13% 58%;
+  --accent: 216 100% 58%;
+  --accent-foreground: 210 25% 96%;
+  --destructive: 0 85% 55%;
+  --destructive-foreground: 0 0% 100%;
+  --ring: 206 100% 50%;
+}
+
+@layer base {
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+  html {
+    height: -webkit-fill-available;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-sans);
+    background-color: hsl(222 31% 4%);
+    min-height: 100vh;
+    min-height: -webkit-fill-available;
+    overflow-x: hidden;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    @apply uppercase tracking-wide;
+  }
+  #root {
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+    background-color: hsl(222 31% 4%);
+  }
+}
+
+@layer utilities {
+  .app-shell {
+    background: hsl(var(--background));
+    background-image: radial-gradient(circle at 50% -10%, hsl(var(--primary) / 0.06), transparent 34%);
+  }
+
+  .brutal-shadow {
+    box-shadow: 0 8px 24px hsl(var(--primary) / 0.12);
+  }
+  .brutal-shadow-accent {
+    box-shadow: 0 8px 24px hsl(var(--accent) / 0.12);
+  }
+
+  .glow-blue {
+    box-shadow: 0 0 22px hsl(var(--primary) / 0.28);
+  }
+
+  .app-shell .border-2 { border-width: 1px; }
+  .app-shell .rounded-sm { border-radius: 12px; }
+  .app-shell .bg-card { box-shadow: 0 8px 24px hsl(220 50% 2% / 0.22); }
+  .app-shell .border-border { border-color: hsl(var(--border)); }
+  .app-shell .border-primary { border-color: hsl(var(--primary) / 0.72); }
+  .app-shell button, .app-shell input, .app-shell select, .app-shell textarea {
+    font-family: var(--font-sans);
+  }
+  .app-shell .font-display {
+    letter-spacing: 0.045em;
+  }
+
+  .skeleton {
+    position: relative;
+    overflow: hidden;
+    background: hsl(var(--muted));
+  }
+  .skeleton::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(90deg, transparent, hsl(var(--foreground) / 0.08), transparent);
+    animation: athlyt-shimmer 1.35s infinite;
+  }
+  @keyframes athlyt-shimmer {
+    100% { transform: translateX(100%); }
+  }
+
+  .metallic-text {
+    background: linear-gradient(180deg, #e0eeff 0%, #6aaee0 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0px 1px 2px rgba(0,0,0,0.8));
+  }
+
+  .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+  .custom-scrollbar::-webkit-scrollbar-track { background: hsl(var(--muted)); }
+  .custom-scrollbar::-webkit-scrollbar-thumb { background: hsl(var(--primary)); border-radius: 2px; }
+
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom, 16px);
+  }
+}

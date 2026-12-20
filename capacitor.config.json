@@ -1,0 +1,1 @@
+{ "appId": "com.athlyt.app", "appName": "ATHLYT", "webDir": "dist/public", "server": { "url": "APP_URL" } }
