@@ -1,0 +1,9 @@
+{
+  "buildCommand": "npm run build:api && npx vite build",
+  "outputDirectory": "dist/public",
+  "functions": { "api/index.mjs": { "maxDuration": 60 } },
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api/index.mjs" },
+    { "source": "/((?!sw\\.js|manifest\\.webmanifest|.*\\..*).*)", "destination": "/index.html" }
+  ]
+}
